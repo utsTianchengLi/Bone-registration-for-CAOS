@@ -85,9 +85,9 @@ data here.
 | Distance to the model (CD) | 0.662 mm | **0.665 mm** |
 | Mean TRE at the 3-landmark start | not given | 17.38 mm |
 
-**Run time.** The paper says less than 1 s. The authors' loop needs 14 to 17 s in Octave (load 3 to 7 on 8 threads), which is slow with scalar
-loops; MATLAB was not tested, so this says nothing about the
-time in MATLAB. The vectorised copy needs about 0.05 s for the same result.
+**Run time.** The paper says less than 1 s. The authors' loop needs 14 to 17 s in Octave, which is slow with
+scalar loops; MATLAB was not tested, so this says nothing about the time in MATLAB.
+The vectorised copy needs about 0.05 s for the same result.
 
 **Start pose.** Extra offsets were added to the authors' 3-landmark start, 50 random directions each:
 
@@ -164,7 +164,7 @@ docker run --rm osrr/utstianchengli__bone-registration-for-caos:demo docker/run_
 ## Reviewer note (2026-12-24)
 
 - A fresh clone was built and run again: the demo gives the same numbers (2.183 mm, 0.665 mm, 911 of 914 points kept).
-  The start-pose table is also the same. The authors' loop took 9.4 s this time (Octave, less busy computer).
+  The start-pose table is also the same. The authors' loop took 9.4 s this time in Octave.
 - A second Python/SciPy recomputation, written without the shims, gives a TRE of 2.1835 mm and a distance of 0.6650 mm.
   The CSV columns were chosen by their header names (Tx, Ty, Tz) and checked with the geometry: the distances between
   the 10 measured targets differ by 1.3 mm on average from those between the 10 CT targets, with a scale of 1.007. So
